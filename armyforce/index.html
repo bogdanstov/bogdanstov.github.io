@@ -222,7 +222,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:center}footer b
     <h2>Скачай один раз, дальше обновится само</h2>
     <ol><li><b>Скачай лаунчер</b>Это один файл, распаковывать ничего не нужно. Открой его, когда скачается.</li><li><b>Нажми «Установить»</b>Лаунчер сам скачает игру и положит свой ярлык на рабочий стол.</li><li><b>Нажми «Играть»</b>Выйдет новая версия — на этой кнопке появится «Обновить». Скачается только то, что изменилось.</li></ol>
     <a class="btn dl" href="../ArmyForce-Launcher.exe" download>Скачать лаунчер</a>
-    <p class="warn"><b>Браузер или Windows предупреждают?</b> Файл новый, его ещё мало скачивали, и у него нет платной подписи. В браузере выбери «Сохранить». В синем окне Windows нажми «Подробнее», потом «Выполнить в любом случае». Потом запускай игру ярлыком с рабочего стола.</p>
+    <p class="warn"><b>Chrome заблокировал файл?</b> Так бывает с новыми программами, которые ещё мало скачивали. Открой загрузки (стрелка вверху справа), нажми на файл и выбери «Скачать подозрительный файл». Делай так, только если скачал лаунчер с этого сайта.</p>
+    <p class="warn"><b>Windows показала синее окно?</b> У лаунчера нет платной подписи. Нажми «Подробнее», потом «Выполнить в любом случае».</p>
   </div>
   <dl class="need"><div><dt>Система</dt><dd>Windows 10 или 11, 64 бита</dd></div><div><dt>Видеокарта</dt><dd>С OpenGL 3.3, хватит и встроенной Intel Iris Xe</dd></div><div><dt>На диске</dt><dd>Около 500 МБ</dd></div><div><dt>Интернет</dt><dd>Для установки, обновлений и игры с друзьями</dd></div></dl>
 </div></section>
@@ -272,7 +273,7 @@ const pc=/Windows/.test(navigator.userAgent),tail=pc?'':'. Открой эту �
 const none=()=>{for(const b of dl){b.classList.add('off');b.textContent='Скоро';b.removeAttribute('download');b.addEventListener('click',e=>{e.preventDefault();$('facts').textContent='Скачивание откроется, когда сайт переедет на свой адрес.';})}};
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 Promise.all([get('../update/version.json'),get('../update/launcher.json')]).then(([v,l])=>{$('facts').textContent='Бесплатно, для Windows 10 и 11 · '+Math.round(l.exe/1048576)+' МБ · версия '+v.v+tail;
-  for(const b of dl)b.addEventListener('click',()=>{$('facts').textContent='Файл скачивается. Если браузер спросит, выбери «Сохранить», а в синем окне Windows — «Подробнее» и «Выполнить в любом случае».'})}).catch(none);
+  for(const b of dl)b.addEventListener('click',()=>{$('facts').textContent='Файл скачивается. Chrome пишет «подозрительный файл»? Открой загрузки (стрелка вверху справа), нажми на файл и выбери «Скачать подозрительный файл».'})}).catch(none);
 }
 </script>
 </body>
