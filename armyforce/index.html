@@ -63,13 +63,13 @@ h1{font-size:clamp(66px,14vw,168px);line-height:.98;margin-bottom:.07em;letter-s
 @media(max-width:760px){.top nav,.stick .l{display:none}.hero{min-height:min(92svh,760px)}}
 </style>
 <header class="top"><div class="in"><b>ArmyForce</b><nav><a href="#new">Что нового</a><a href="#tanks">Танки</a><a href="#weather">Погода</a><a href="#shots">Кадры</a><a href="#get">Как поставить</a></nav></div></header>
-<div class="stick" id="stick"><div class="in"><b>ArmyForce</b><a class="l" href="#new">Что нового</a><a class="l" href="#tanks">Танки</a><a class="l" href="#shots">Кадры</a><a class="btn dl" href="../ArmyForce-Launcher.zip" download>Скачать</a></div></div>
+<div class="stick" id="stick"><div class="in"><b>ArmyForce</b><a class="l" href="#new">Что нового</a><a class="l" href="#tanks">Танки</a><a class="l" href="#shots">Кадры</a><a class="btn dl" href="../ArmyForce-Launcher.exe" download>Скачать</a></div></div>
 <section class="hero" id="start">
   <div class="pic"><video id="cover" src="v/hero.mp4" poster="img/hero.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
   <div class="in">
     <h1>ArmyForce</h1>
     <p>Танковые бои 10 на 10. Лес, сёла, доты и живая погода на карте 2,8 × 2,8 км.</p>
-    <div class="act"><a class="btn dl" href="../ArmyForce-Launcher.zip" download>Скачать лаунчер</a><a href="#new" id="newlink">Что нового</a></div>
+    <div class="act"><a class="btn dl" href="../ArmyForce-Launcher.exe" download>Скачать лаунчер</a><a href="#new" id="newlink">Что нового</a></div>
     <small id="facts">Бесплатно, для Windows 10 и 11</small>
   </div>
 </section>
@@ -220,9 +220,9 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:center}footer b
   <figure><img src="img/launcher.jpg" alt="Окно лаунчера: список изменений и большая кнопка «Играть»" loading="lazy"></figure>
   <div>
     <h2>Скачай один раз, дальше обновится само</h2>
-    <ol><li><b>Скачай лаунчер</b>Это архив, внутри один файл. Открой архив и запусти файл.</li><li><b>Нажми «Установить»</b>Лаунчер скачает игру и положит ярлык на рабочий стол.</li><li><b>Нажми «Играть»</b>Выйдет новая версия — на этой кнопке появится «Обновить». Скачается только то, что изменилось.</li></ol>
-    <a class="btn dl" href="../ArmyForce-Launcher.zip" download>Скачать лаунчер</a>
-    <p class="warn"><b>Windows показала синее окно?</b> Так бывает с программами без платной подписи. Нажми «Подробнее», потом «Выполнить в любом случае».</p>
+    <ol><li><b>Скачай лаунчер</b>Это один файл, распаковывать ничего не нужно. Открой его, когда скачается.</li><li><b>Нажми «Установить»</b>Лаунчер сам скачает игру и положит свой ярлык на рабочий стол.</li><li><b>Нажми «Играть»</b>Выйдет новая версия — на этой кнопке появится «Обновить». Скачается только то, что изменилось.</li></ol>
+    <a class="btn dl" href="../ArmyForce-Launcher.exe" download>Скачать лаунчер</a>
+    <p class="warn"><b>Браузер или Windows предупреждают?</b> Файл новый, его ещё мало скачивали, и у него нет платной подписи. В браузере выбери «Сохранить». В синем окне Windows нажми «Подробнее», потом «Выполнить в любом случае». Потом запускай игру ярлыком с рабочего стола.</p>
   </div>
   <dl class="need"><div><dt>Система</dt><dd>Windows 10 или 11, 64 бита</dd></div><div><dt>Видеокарта</dt><dd>С OpenGL 3.3, хватит и встроенной Intel Iris Xe</dd></div><div><dt>На диске</dt><dd>Около 500 МБ</dd></div><div><dt>Интернет</dt><dd>Для установки, обновлений и игры с друзьями</dd></div></dl>
 </div></section>
@@ -270,7 +270,9 @@ $('big').addEventListener('click',e=>{if(!e.target.closest('img,video'))$('big')
 const dl=[...document.querySelectorAll('.dl')];
 const pc=/Windows/.test(navigator.userAgent),tail=pc?'':'. Открой эту страницу на компьютере.';if(!pc)$('facts').textContent+=tail;
 const none=()=>{for(const b of dl){b.classList.add('off');b.textContent='Скоро';b.removeAttribute('download');b.addEventListener('click',e=>{e.preventDefault();$('facts').textContent='Скачивание откроется, когда сайт переедет на свой адрес.';})}};
-Promise.all([fetch('../ArmyForce-Launcher.zip',{method:'HEAD'}),fetch('../update/version.json',{cache:'no-cache'}).then(r=>r.json())]).then(([h,v])=>{if(!h.ok)return none();const n=+h.headers.get('Content-Length');$('facts').textContent='Бесплатно, для Windows 10 и 11'+(n?' · '+Math.round(n/1048576)+' МБ':'')+' · версия '+v.v+tail}).catch(none);
+const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([get('../update/version.json'),get('../update/launcher.json')]).then(([v,l])=>{$('facts').textContent='Бесплатно, для Windows 10 и 11 · '+Math.round(l.exe/1048576)+' МБ · версия '+v.v+tail;
+  for(const b of dl)b.addEventListener('click',()=>{$('facts').textContent='Файл скачивается. Если браузер спросит, выбери «Сохранить», а в синем окне Windows — «Подробнее» и «Выполнить в любом случае».'})}).catch(none);
 }
 </script>
 </body>
